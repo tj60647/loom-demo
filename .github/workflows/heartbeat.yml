@@ -32,8 +32,8 @@ name: heartbeat
 
 on:
   schedule:
-    # Every two hours: well inside the ten hours this failure lasted, and Neon can sleep between checks.
-    - cron: "17 */2 * * *"
+    # Once a day (TJ, 2026-12-31): each check wakes Neon for five billed minutes. A failure like that one can now go unnoticed for up to a day.
+    - cron: "17 14 * * *"
   workflow_dispatch:
 
 # A run already in flight answers the same question as a new one.
